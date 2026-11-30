@@ -69,7 +69,9 @@ h1 .l span{display:block;transform:translateY(105%);transition:transform .55s cu
 /* Sections */
 h2{font:700 clamp(2rem,5vw,3.6rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 3rem}
 section{padding:5.5rem 0}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem 3rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2.8rem 4rem}
+.skills-more{display:inline-block;margin-top:2.8rem;font-weight:600;color:var(--gold);text-decoration:none;border-bottom:2px solid var(--gold)}
+.skills-more:hover{color:var(--ink);border-color:var(--ink)}
 .skills h3{font:600 1rem var(--sans);color:var(--gold);margin:0 0 .8rem}
 .skills ul{list-style:none;margin:0;padding:0}
 .skills li{font:500 1.5rem/1.35 var(--serif);padding:.15rem 0}
@@ -204,6 +206,7 @@ footer.ft::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1p
  .ft-grid>div:last-child{padding-top:1.3rem;border-top:1px solid var(--line)}
  .ft-grid>div:last-child ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
  .ft-grid>div:last-child li{margin:.1rem 0}
+ .ft-grid>div:last-child li:first-child{flex-basis:100%}
  .ft .ft-note{margin-top:.5rem}
  .ft .btn{display:block;width:100%;text-align:center;margin-top:.9rem}
  .ft #rdvInfo{text-align:center;margin-top:.45rem}
@@ -259,7 +262,7 @@ footer.ft::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1p
 
 <main>
   <div class="wrap"><dl class="stats" id="stats"></dl></div>
-  <section id="competences"><div class="wrap"><h2>Mon expertise</h2><div class="skills" id="skills"></div></div></section>
+  <section id="competences"><div class="wrap"><h2>Mon expertise</h2><div class="skills" id="skills"></div><a class="skills-more" href="projets.html">Voir ces compétences en action dans mes projets →</a></div></section>
   <section id="clients"><div class="wrap"><h2>Ils m’ont fait confiance</h2></div>
     <div class="marquee" aria-label="Clients chez qui je suis intervenue"><div class="track" id="track"></div></div>
   </section>
@@ -297,7 +300,7 @@ footer.ft::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1p
     </ul></nav>
     <div><h3>Contact</h3><ul>
       <li><a class="ft-mail" data-umami-event="Clic e-mail" href="mailto:amineadmane@hotmail.fr">amineadmane@hotmail.fr</a></li>
-      <li><a href="https://www.linkedin.com/in/amineadmane/" target="_blank" rel="noopener" data-umami-event="Clic LinkedIn">LinkedIn ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/amineadmane/" target="_blank" rel="noopener" data-umami-event="Clic LinkedIn">LinkedIn ↗</a></li><li><a href="https://github.com/Admane96" target="_blank" rel="noopener" data-umami-event="Clic GitHub">GitHub ↗</a></li>
     </ul><p class="ft-note">Réponse sous 48 heures.</p><button type="button" class="btn primary" id="rdvBtn" data-umami-event="Clic Prendre rendez-vous">Prendre rendez-vous</button><p class="ft-note" id="rdvInfo"></p></div>
   </div>
   <div class="ft-bottom"><span id="footer">© Amine Admane</span><span><a href="#" data-top>Haut de page ↑</a></span></div>
@@ -319,7 +322,7 @@ const DATA = {
     { label: "Tests fonctionnels", titre: ["Des logiciels", "qui tiennent", "leurs promesses."],
       intro: "Plans de test, recette, UAT et non-régression : je vérifie chaque parcours critique avant que vos utilisateurs ne le rencontrent." },
     { label: "Automatisation & tests techniques", titre: ["Des livraisons", "sans mauvaise", "surprise."],
-      intro: "J’automatise vos tests avec Tricentis Tosca, Soda SQL, Robot Framework et Python : API, non-régression planifiée, rapports automatiques." }
+      intro: "J’automatise vos tests web, mobile et API avec Playwright, Cypress, Appium, Tricentis Tosca ou Robot Framework, branchés sur votre CI avec des rapports automatiques." }
   ],
   /* Vidéo de fond : mettez ici le chemin de votre fichier, par exemple "cover.mp4" (dépôt GitHub).
      Laissé vide, une animation de données s’affiche à la place. */
@@ -335,9 +338,10 @@ const DATA = {
     { nom: "Fédération Française de Tennis", logo: "logos/fft.png" }, { nom: "Familles de France", logo: "logos/familles-de-france.png" }
   ],
   competences: [
-    { groupe: "Tests fonctionnels", liste: ["Plans et cas de test", "Recette, UAT et non-régression", "Ergonomie et compatibilité", "Tricentis qTest, SquashTM"] },
-    { groupe: "Automatisation & tests techniques", liste: ["Tricentis Tosca", "Tests d’API : Postman, Insomnia, Python", "Robot Framework", "Performance, charge et sécurité"] },
-    { groupe: "Data quality & cloud", liste: ["Validation source vs cible", "Observabilité avec Soda SQL", "BigQuery, Snowflake, Databricks, AWS", "Power BI, SQL, Python"] }
+    { groupe: "Tests fonctionnels", liste: ["Plans et cas de test", "Recette, UAT et non-régression", "BDD : Cucumber, Gherkin", "Ergonomie, accessibilité WCAG et compatibilité", "Tricentis qTest, SquashTM"] },
+    { groupe: "Automatisation web & mobile", liste: ["Playwright, Cypress, Selenium", "Robot Framework, Tricentis Tosca", "Mobile Android : Appium, WebdriverIO", "TypeScript, Java, JavaScript, Python"] },
+    { groupe: "API, performance & CI/CD", liste: ["Tests d’API : Postman, Insomnia, REST Assured, pytest", "Charge et performance avec k6", "Sécurité des API et des données", "GitHub Actions, GitLab CI, Jenkins, Docker"] },
+    { groupe: "Data quality & cloud", liste: ["Validation source vs cible", "Tests SQL et intégrité des données", "Observabilité avec Soda SQL", "BigQuery, Snowflake, Databricks, AWS", "Power BI"] }
   ],
   contact: { texte: "Une mission, un audit ou une simple question : écrivez-moi, je réponds sous 48 heures.", email: "amineadmane@hotmail.fr", linkedin: "https://www.linkedin.com/in/amineadmane/" }
 };
